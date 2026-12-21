@@ -24,14 +24,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Go
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         with:
           go-version-file: go.mod
           cache: false
       - name: Regenerate catalog.json
         run: go run ./cmd/cataloggen -output catalog.json
       - name: Open pull request
-        uses: peter-evans/create-pull-request@v8.1.3
+        uses: peter-evans/create-pull-request@v8.1.4
         with:
           add-paths: catalog.json
           branch: refresh-catalog
